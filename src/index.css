@@ -1,0 +1,196 @@
+/* ===================================
+   三水玄道 - 全局样式
+   道法自然 · 清净无为
+   =================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局基础样式 */
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply m-0 p-0 font-serif-sc antialiased;
+    @apply bg-yunbai text-xuanqing;
+    @apply overflow-x-hidden;
+    line-height: 1.75;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 自定义滚动条样式 - 东方雅致 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-yunbai;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-qinglv/30 rounded-full;
+    transition: background 0.3s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-qinglv/50;
+  }
+}
+
+/* 通用工具类 */
+@layer components {
+  /* 水墨渐变背景 */
+  .bg-ink-gradient {
+    background: linear-gradient(
+      135deg,
+      #F5F5F0 0%,
+      #E8E8E0 25%,
+      #F0F0E8 50%,
+      #E5E5DD 75%,
+      #F5F5F0 100%
+    );
+  }
+
+  /* 山水背景纹理 */
+  .bg-mountain-water {
+    background-image:
+      radial-gradient(ellipse at 30% 40%, rgba(74, 174, 155, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 60%, rgba(27, 43, 46, 0.05) 0%, transparent 50%),
+      linear-gradient(180deg, #F5F5F0 0%, #E8E8E0 100%);
+  }
+
+  /* 渐变径向背景 */
+  .bg-gradient-radial {
+    background-image: radial-gradient(circle, var(--tw-gradient-from) 0%, var(--tw-gradient-to) 100%);
+  }
+
+  /* 金色浮光效果 */
+  .gold-glow {
+    box-shadow: 0 0 20px rgba(198, 166, 100, 0.3);
+    transition: box-shadow 0.4s ease;
+  }
+
+  .gold-glow:hover {
+    box-shadow: 0 0 30px rgba(198, 166, 100, 0.5);
+  }
+
+  /* 卡片基础样式 */
+  .dao-card {
+    @apply bg-white/80 backdrop-blur-sm rounded-2xl;
+    @apply shadow-lg hover:shadow-2xl;
+    @apply transition-all duration-500 ease-out;
+    @apply border border-qinglv/20;
+  }
+
+  /* 标题样式 */
+  .dao-title {
+    @apply text-xuanqing font-bold tracking-wider;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  /* 按钮基础样式 */
+  .dao-button {
+    @apply px-6 py-3 rounded-full;
+    @apply bg-qinglv/90 text-white;
+    @apply hover:bg-qinglv hover:scale-105;
+    @apply transition-all duration-300;
+    @apply shadow-md hover:shadow-lg;
+  }
+}
+
+/* 动画效果 */
+@layer utilities {
+  /* 呼吸效果 */
+  @keyframes breathe {
+    0%, 100% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  }
+
+  .animate-breathe {
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  /* 水波纹效果 */
+  @keyframes ripple {
+    0% {
+      transform: scale(0.8);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(2.5);
+      opacity: 0;
+    }
+  }
+
+  .animate-ripple {
+    animation: ripple 3s ease-out infinite;
+  }
+
+  /* 云雾飘动 */
+  @keyframes mist {
+    0%, 100% {
+      transform: translateX(-10%) translateY(0);
+      opacity: 0.2;
+    }
+    50% {
+      transform: translateX(10%) translateY(-10px);
+      opacity: 0.4;
+    }
+  }
+
+  .animate-mist {
+    animation: mist 20s ease-in-out infinite;
+  }
+
+  /* 文字淡入 */
+  @keyframes text-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-text-fade-in {
+    animation: text-fade-in 1s ease-out forwards;
+  }
+}
+
+/* 太极图 SVG 样式 */
+.taiji-svg {
+  filter: drop-shadow(0 4px 12px rgba(74, 174, 155, 0.3));
+}
+
+/* 响应式字体大小 */
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+/* 优雅的文本选择颜色 */
+::selection {
+  background-color: rgba(74, 174, 155, 0.3);
+  color: #1B2B2E;
+}
+
+::-moz-selection {
+  background-color: rgba(74, 174, 155, 0.3);
+  color: #1B2B2E;
+}
